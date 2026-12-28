@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="stdTitle stdDesc">
+  <title id="stdTitle">Machine-readable standardization flow for an AI agent or developer</title>
+  <desc id="stdDesc">An agent or developer reads brick.json and catalog.json, runs bricks plan for exact bricks, ports, and conflicts, then builds with native tests and conformance checks. One shared spec underpins every step.</desc>
+  <defs>
+    <marker id="sarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#9aa4af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="sdots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2d323b"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="340" rx="14" fill="#171a20"/>
+  <rect x="16" y="16" width="728" height="308" rx="11" fill="#1b1e23" stroke="#2d323b"/>
+  <rect x="40" y="54" width="680" height="194" fill="url(#sdots)" opacity="0.3"/>
+
+  <text x="36" y="45" fill="#9aa4af" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.2">READ THE CONTRACT, NOT EVERY LINE OF SOURCE</text>
+  <rect x="566" y="28" width="158" height="24" rx="12" fill="#3a241c" stroke="#e8855f"/>
+  <text x="645" y="44" text-anchor="middle" fill="#e8855f" font-family="ui-monospace, Menlo, monospace" font-size="10.5">bricks-spec 1.x</text>
+
+  <rect x="36" y="72" width="140" height="128" rx="10" fill="#22262d" stroke="#e8855f"/>
+  <text x="106" y="98" text-anchor="middle" fill="#e8855f" font-family="ui-monospace, Menlo, monospace" font-size="11">AGENT</text>
+  <circle cx="106" cy="126" r="17" fill="#3a241c" stroke="#e8855f"/>
+  <rect x="95" y="119" width="22" height="12" rx="3" fill="none" stroke="#f2a478" stroke-width="1.6"/>
+  <circle cx="101" cy="125" r="1.8" fill="#f2a478"/>
+  <circle cx="111" cy="125" r="1.8" fill="#f2a478"/>
+  <path d="M106 138 V147" fill="none" stroke="#f2a478" stroke-width="1.6"/>
+  <text x="106" y="166" text-anchor="middle" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">AI agent or developer</text>
+  <text x="106" y="183" text-anchor="middle" fill="#9aa4af" font-family="ui-monospace, Menlo, monospace" font-size="10">asks, then wires</text>
+
+  <path d="M176 136 H206" fill="none" stroke="#9aa4af" stroke-width="1.6" marker-end="url(#sarrow)"/>
+
+  <rect x="212" y="72" width="166" height="128" rx="10" fill="#22262d" stroke="#2d323b"/>
+  <text x="226" y="96" fill="#e6edf3" font-family="ui-monospace, Menlo, monospace" font-size="11">brick.json + catalog</text>
+  <text x="226" y="118" fill="#6cb6ff" font-family="ui-monospace, Menlo, monospace" font-size="10.5">when_to_use</text>
+  <text x="226" y="135" fill="#6cb6ff" font-family="ui-monospace, Menlo, monospace" font-size="10.5">exports</text>
+  <text x="226" y="152" fill="#6cb6ff" font-family="ui-monospace, Menlo, monospace" font-size="10.5">capabilities</text>
+  <text x="226" y="169" fill="#6cb6ff" font-family="ui-monospace, Menlo, monospace" font-size="10.5">failure_modes</text>
+  <text x="226" y="189" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">machine-readable fields</text>
+
+  <path d="M378 136 H408" fill="none" stroke="#9aa4af" stroke-width="1.6" marker-end="url(#sarrow)"/>
+
+  <rect x="414" y="72" width="152" height="128" rx="10" fill="#22262d" stroke="#2d323b"/>
+  <text x="428" y="96" fill="#e6edf3" font-family="ui-monospace, Menlo, monospace" font-size="11">bricks plan</text>
+  <text x="428" y="118" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">exact bricks + versions</text>
+  <text x="428" y="137" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">ports + providers</text>
+  <text x="428" y="156" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">README paths + exports</text>
+  <text x="428" y="175" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">capability conflicts</text>
+
+  <path d="M566 136 H594" fill="none" stroke="#9aa4af" stroke-width="1.6" marker-end="url(#sarrow)"/>
+
+  <rect x="600" y="72" width="124" height="128" rx="10" fill="#22262d" stroke="#2d323b"/>
+  <text x="614" y="96" fill="#4ade80" font-family="ui-monospace, Menlo, monospace" font-size="11">build + tests</text>
+  <text x="614" y="118" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">manifest rules</text>
+  <text x="614" y="137" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">port coverage</text>
+  <text x="614" y="156" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">import rules</text>
+  <text x="614" y="175" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">conformance</text>
+
+  <rect x="36" y="232" width="688" height="58" rx="9" fill="#171a20" stroke="#2d323b" stroke-dasharray="4 4"/>
+  <text x="50" y="254" fill="#9aa4af" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.8">ONE SPEC · SHARED ACROSS EVERY LANGUAGE AND PLATFORM</text>
+  <text x="50" y="274" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">manifest schema · capability vocabulary · naming and semver · conformance vectors · deterministic catalog</text>
+
+  <text x="380" y="310" text-anchor="middle" fill="#9aa4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">one README template · one obvious entry point · typed errors · stable exports</text>
+</svg>

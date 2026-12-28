@@ -10,7 +10,7 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
-  function apply(theme) {
+  function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     if (toggle) {
       toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
@@ -18,13 +18,13 @@
     }
   }
 
-  apply(currentTheme());
+  applyTheme(currentTheme());
 
   if (toggle) {
     toggle.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       try { localStorage.setItem(key, next); } catch (error) {}
-      apply(next);
+      applyTheme(next);
     });
   }
 })();

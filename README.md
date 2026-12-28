@@ -4,9 +4,11 @@ Organization profile and the Brickbay landing site for [brickbay.dev](https://br
 
 ## Static site
 
-`site/` is a dependency-free static landing page (HTML, CSS, JS, and a local SVG mark). It explains
+`site/` is a dependency-free static landing page (HTML, CSS, JS, SVG diagrams, and animated GIFs). It explains
 what bricks are, how organization tenants fit the model, why standard components save AI agents
-tokens, and how `bricks-spec` keeps every brick legible to machines.
+tokens, and how `bricks-spec` keeps every brick legible to machines. It includes a brick assembly GIF,
+diagram illustrations, and before/after agent GIFs showing streamed code and
+token usage.
 
 ```text
 make site-build   # copies site/ to _site/
