@@ -13,3 +13,17 @@ Bricks should be explicit about their capabilities and failure modes, testable, 
 The vision spans languages and software types, from web and command-line tools to games, data, and AI. The library grows on demand from real consumers, rather than speculative components. Kits bring bricks and ports together for common software shapes.
 
 Explore the repositories to see the bricks and tools available today. The broader universal library and its cross-language workflow are evolving.
+
+## Explore
+
+[![Repositories](https://img.shields.io/badge/Explore-repositories-f5a623?style=flat-square)](https://github.com/orgs/brickbay/repositories) [![Issues](https://img.shields.io/badge/Find-issues-555?style=flat-square)](https://github.com/issues?q=is%3Aissue+org%3Abrickbay)
+
+**Foundations:** [bricks-spec](https://github.com/brickbay/bricks-spec) · [bricks-registry](https://github.com/brickbay/bricks-registry)
+
+**Libraries:** [bricks-go](https://github.com/brickbay/bricks-go) · [bricks-js](https://github.com/brickbay/bricks-js) · [bricks-ui](https://github.com/brickbay/bricks-ui)
+
+**Platforms:** [bricks-html](https://github.com/brickbay/bricks-html) · [bricks-css](https://github.com/brickbay/bricks-css) · [bricks-react](https://github.com/brickbay/bricks-react) · [bricks-unity](https://github.com/brickbay/bricks-unity)
+
+## Contributing
+
+Explore a repository's README and issues, then share ideas, report problems, or propose improvements with a pull request. Each repository's Contributors page credits the people who have contributed to it.
