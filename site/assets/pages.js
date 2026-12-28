@@ -8,10 +8,10 @@ import { accordion } from "./build/bricks-html/bricks/accordion/accordion.js";
 import { esc } from "./build/bricks-html/foundation/core/core.js";
 
 export const NAV = [
-  { path: "/", label: "Overview", name: "overview" },
-  { path: "/tenants", label: "Tenants", name: "tenants" },
-  { path: "/tokens", label: "Why bricks", name: "tokens" },
-  { path: "/standards", label: "Standards", name: "standards" },
+  { id: "bricks", label: "Bricks" },
+  { id: "tenants", label: "Tenants" },
+  { id: "tokens", label: "Why bricks" },
+  { id: "standardization", label: "Standards" },
 ];
 
 const code = (text) => `<code>${esc(text)}</code>`;
@@ -74,7 +74,7 @@ function overviewPage() {
     </aside>
   </div>`;
 
-  const bricksSection = `<section class="site-section" aria-labelledby="bricks-heading">
+  const bricksSection = `<section class="site-section" id="bricks" aria-labelledby="bricks-heading">
     ${sectionHeading({
       title: "How a brick is meant to work",
       id: "bricks-heading",
@@ -142,7 +142,7 @@ function overviewPage() {
 }
 
 function tenantsPage() {
-  return `<section class="site-section" aria-labelledby="tenants-heading">
+  return `<section class="site-section" id="tenants" aria-labelledby="tenants-heading">
     ${sectionHeading({
       title: "Organizations and their tenants",
       id: "tenants-heading",
@@ -222,7 +222,7 @@ function tokensPage() {
     })}`,
   });
 
-  return `<section class="site-section" aria-labelledby="tokens-heading">
+  return `<section class="site-section" id="tokens" aria-labelledby="tokens-heading">
     ${sectionHeading({
       title: "Without bricks, AI burns tokens rediscovering the same mechanics",
       id: "tokens-heading",
@@ -306,7 +306,7 @@ function standardsPage() {
     ],
   });
 
-  return `<section class="site-section" aria-labelledby="standards-heading">
+  return `<section class="site-section" id="standardization" aria-labelledby="standards-heading">
     ${sectionHeading({
       title: "Standardization is what makes bricks cheap to use",
       id: "standards-heading",
@@ -336,26 +336,8 @@ function standardsPage() {
   </section>`;
 }
 
-function notFoundPage(path) {
-  return `<section class="site-section">
-    ${panel({
-      title: "Page not found",
-      children: `<p>No route matches ${code(path)}. Use the navigation above or return to the overview.</p>`,
-      footer: linkButton({ label: "Back to overview", href: "#/", variant: "primary" }),
-    })}
-  </section>`;
-}
-
-const PAGES = {
-  "/": overviewPage,
-  "/tenants": tenantsPage,
-  "/tokens": tokensPage,
-  "/standards": standardsPage,
-};
-
-export function renderPage(path) {
-  const page = PAGES[path];
-  return page ? page() : notFoundPage(path);
+export function renderPage() {
+  return overviewPage() + tenantsPage() + tokensPage() + standardsPage();
 }
 
 export function renderFooter() {

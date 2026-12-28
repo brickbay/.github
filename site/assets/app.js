@@ -1,14 +1,10 @@
-import { createHashRouter } from "./build/bricks-js/hash-router/index.js";
 import { createTheme } from "./build/bricks-js/theme/index.js";
 import { skipLink } from "./build/bricks-html/bricks/skip-link/skip-link.js";
 import { iconButton } from "./build/bricks-html/bricks/icon-button/icon-button.js";
 import { NAV, linkButton, renderPage, renderFooter } from "./pages.js";
 
-const ROUTES = NAV.map(({ path, name }) => ({ path, name }));
-
 const app = document.querySelector("#app");
 const theme = createTheme({ storageKey: "bb-theme" });
-const router = createHashRouter({ routes: ROUTES });
 
 function themeButton() {
   const dark = theme.get().resolved === "dark";
@@ -21,39 +17,31 @@ function themeButton() {
   });
 }
 
-function navLinks(activePath) {
-  return NAV.map(({ path, label }) =>
+function navLinks() {
+  return NAV.map(({ id, label }) =>
     linkButton({
       label,
-      href: `#${path}`,
+      href: `#${id}`,
       variant: "ghost",
       size: "sm",
-      current: path === activePath,
     }),
   ).join("");
 }
 
 function render() {
-  const path = router.current();
-  const match = router.match(path);
-  const active = NAV.find((entry) => entry.path === (match ? match.path : path));
-  document.title = active
-    ? `brickbay · ${active.label}`
-    : "brickbay · bricks for every software type, built for AI agents";
-
   app.innerHTML = `<div class="site-app">
     ${skipLink({ target: "#main" })}
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="#/" aria-label="brickbay home">
+        <a class="brand" href="#" aria-label="brickbay home">
           <img class="brand-mark" src="assets/mark.svg" alt="" width="26" height="26">
           <span>brickbay</span>
         </a>
-        <nav class="topbar-nav" aria-label="Primary">${navLinks(active ? active.path : "")}</nav>
+        <nav class="topbar-nav" aria-label="Primary">${navLinks()}</nav>
         <span id="theme-toggle-slot">${themeButton()}</span>
       </div>
     </header>
-    <main id="main" tabindex="-1">${renderPage(match ? match.path : path)}</main>
+    <main id="main" tabindex="-1">${renderPage()}</main>
     ${renderFooter()}
   </div>`;
 }
@@ -120,13 +108,5 @@ app.addEventListener("keydown", (event) => {
 });
 
 theme.subscribe(refreshThemeButton);
-router.subscribe((match, path) => {
-  render();
-  const heading = app.querySelector("main h1");
-  if (heading) {
-    heading.setAttribute("tabindex", "-1");
-  }
-  if (match && path !== "/") window.scrollTo({ top: 0 });
-});
 
 render();

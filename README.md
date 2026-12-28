@@ -4,17 +4,16 @@ Organization profile and the Brickbay landing site for [brickbay.dev](https://br
 
 ## Landing site
 
-`site/` is a hash-routed single-page app built with the `bricks-html` renderers, styled by
-`bricks-css` tokens and components, and wired with `bricks-js` controllers (`createHashRouter`,
-`createTheme`):
+`site/` is a single-page site built with the `bricks-html` renderers, styled by
+`bricks-css` tokens and components, and wired with `bricks-js` controllers (`createTheme`):
 
-- Routes: `#/` (overview and how a brick works), `#/tenants`, `#/tokens` (why bricks),
-  `#/standards` (spec, manifest accordion, build steps).
-- `site/assets/pages.js` renders every page with bricks-html (`pageIntro`, `sectionHeading`,
+- One page with anchor sections: `#bricks` (overview and how a brick works), `#tenants`,
+  `#tokens` (why bricks), `#standardization` (spec, manifest accordion, build steps).
+- `site/assets/pages.js` renders every section with bricks-html (`pageIntro`, `sectionHeading`,
   `panel`, `badge`, `list`, `accordion`, `divider`, `button` classes) and keeps the existing SVG
   diagrams, brick assembly GIF, and before/after agent GIFs.
-- `site/assets/app.js` owns the shell (skip link, topbar nav, theme toggle, footer), the hash
-  router subscription, and accordion keyboard/click behavior.
+- `site/assets/app.js` owns the shell (skip link, topbar anchor nav, theme toggle, footer),
+  accordion keyboard/click behavior, and initial render.
 - `scripts/build-site.mjs` copies `site/` and bundles the compiled `bricks-html` dist, the 18
   `bricks-js` package builds, and the `bricks-css` folders into `_site/`.
 

@@ -157,11 +157,13 @@ main:focus { outline: none; }
 .site-section {
   padding: 40px 0;
   border-top: 1px solid var(--border);
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
 }
 .site-section > .bb-section-heading {
   max-width: 760px;
-  margin-bottom: 24px;
-  align-items: flex-start;
+  margin: 0 auto 24px;
+  align-items: center;
+  text-align: center;
 }
 .site-section > .bb-section-heading .bb-section-heading__title {
   font-size: clamp(24px, 3.4vw, 32px);
@@ -205,6 +207,10 @@ main:focus { outline: none; }
 .site-compare--good { border-color: color-mix(in srgb, #15803d 34%, var(--border)); }
 
 .site-stack { display: grid; gap: 16px; }
+.site-stack > .bb-section-heading {
+  align-items: center;
+  text-align: center;
+}
 
 /* ------------------------------------------------------------------- steps */
 .site-steps {
