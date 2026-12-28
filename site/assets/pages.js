@@ -344,6 +344,7 @@ export function renderFooter() {
   return `<footer class="site-footer">
     ${divider()}
     <p>Brickbay builds small, standardized software components for people and AI agents. <a href="https://github.com/brickbay">GitHub</a> · <a href="https://registry.brickbay.dev">registry</a> · <a href="https://github.com/brickbay/bricks-spec">spec</a></p>
+    <p>Built with <a href="https://github.com/brickbay/bricks-html">bricks-html</a>, styled with <a href="https://github.com/brickbay/bricks-css">bricks-css</a>, and wired with <a href="https://github.com/brickbay/bricks-js">bricks-js</a>.</p>
     <p>Hosted on GitHub Pages in the brickbay/.github repository at brickbay.dev.</p>
   </footer>`;
 }
