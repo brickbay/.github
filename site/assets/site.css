@@ -276,7 +276,7 @@ main:focus { outline: none; }
 /* ----------------------------------------------------------------- diagrams */
 .diagram {
   max-width: 860px;
-  margin: 0 0 22px;
+  margin: 0 auto 22px;
   overflow: hidden;
   background: #171a20;
   border: 1px solid var(--border);
@@ -294,11 +294,12 @@ main:focus { outline: none; }
   color: var(--fg-muted);
   background: var(--surface);
   border-top: 1px solid var(--border);
+  text-align: center;
 }
 
 /* ------------------------------------------------------------------ gifs */
 .agent-gif {
-  margin: 0 0 14px;
+  margin: 0 auto 14px;
   overflow: hidden;
   background: #14161a;
   border: 1px solid var(--border);
@@ -315,4 +316,5 @@ main:focus { outline: none; }
   color: var(--fg-muted);
   background: var(--surface);
   border-top: 1px solid var(--border);
+  text-align: center;
 }
