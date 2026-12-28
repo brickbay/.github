@@ -340,11 +340,40 @@ export function renderPage() {
   return overviewPage() + tenantsPage() + tokensPage() + standardsPage();
 }
 
+const BRICK_GLYPH = `<svg class="site-brick-glyph" width="18" height="13" viewBox="0 0 20 14" aria-hidden="true"><rect class="site-brick-glyph__stud" x="3.5" y="1" width="5" height="3.6" rx="1"/><rect class="site-brick-glyph__stud" x="11.5" y="1" width="5" height="3.6" rx="1"/><rect class="site-brick-glyph__body" x="0.6" y="3.6" width="18.8" height="9.8" rx="2"/></svg>`;
+
+function brickChip(label, href) {
+  return `<a class="site-brick-chip" href="${esc(href)}">${BRICK_GLYPH}${esc(label)}</a>`;
+}
+
 export function renderFooter() {
   return `<footer class="site-footer">
     ${divider()}
-    <p>Brickbay builds small, standardized software components for people and AI agents. <a href="https://github.com/brickbay">GitHub</a> · <a href="https://registry.brickbay.dev">registry</a> · <a href="https://github.com/brickbay/bricks-spec">spec</a></p>
-    <p>Built with <a href="https://github.com/brickbay/bricks-html">bricks-html</a>, styled with <a href="https://github.com/brickbay/bricks-css">bricks-css</a>, and wired with <a href="https://github.com/brickbay/bricks-js">bricks-js</a>.</p>
-    <p>Hosted on GitHub Pages in the brickbay/.github repository at brickbay.dev.</p>
+    <div class="site-footer__grid">
+      <div class="site-footer__col">
+        <h4>Brickbay</h4>
+        <p>Brickbay builds small, standardized software components for people and AI agents.</p>
+      </div>
+      <div class="site-footer__col">
+        <h4>Explore</h4>
+        <ul class="site-footer__list">
+          <li><a href="https://github.com/brickbay">GitHub org</a></li>
+          <li><a href="https://registry.brickbay.dev">Registry</a></li>
+          <li><a href="https://github.com/brickbay/bricks-spec">Spec</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h4>Bricks on this page</h4>
+        <div class="site-brick-row">
+          ${brickChip("bricks-js", "https://github.com/brickbay/bricks-js")}
+          ${brickChip("bricks-css", "https://github.com/brickbay/bricks-css")}
+          ${brickChip("bricks-html", "https://github.com/brickbay/bricks-html")}
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>brickbay.dev</span>
+      <span>Hosted on GitHub Pages in the brickbay/.github repository</span>
+    </div>
   </footer>`;
 }
