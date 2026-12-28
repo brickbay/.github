@@ -20,9 +20,11 @@ Explore the repositories to see the bricks and tools available today. The broade
 
 **Foundations:** [bricks-spec](https://github.com/brickbay/bricks-spec) · [bricks-registry](https://github.com/brickbay/bricks-registry)
 
-**Libraries:** [bricks-go](https://github.com/brickbay/bricks-go) · [bricks-js](https://github.com/brickbay/bricks-js) · [bricks-ui](https://github.com/brickbay/bricks-ui)
+**Language libraries:** [bricks-go](https://github.com/brickbay/bricks-go) · [bricks-js](https://github.com/brickbay/bricks-js)
 
-**Platforms:** [bricks-html](https://github.com/brickbay/bricks-html) · [bricks-css](https://github.com/brickbay/bricks-css) · [bricks-react](https://github.com/brickbay/bricks-react) · [bricks-unity](https://github.com/brickbay/bricks-unity)
+**Web libraries:** [bricks-html](https://github.com/brickbay/bricks-html) · [bricks-css](https://github.com/brickbay/bricks-css) · [bricks-react](https://github.com/brickbay/bricks-react)
+
+**Game libraries:** [bricks-unity](https://github.com/brickbay/bricks-unity)
 
 ## Contributing
 
