@@ -16,7 +16,7 @@ Explore the repositories to see the bricks and tools available today. The broade
 
 ## Explore
 
-[![Repositories](https://img.shields.io/badge/Explore-repositories-f5a623?style=flat-square)](https://github.com/orgs/brickbay/repositories) [![Issues](https://img.shields.io/badge/Find-issues-555?style=flat-square)](https://github.com/issues?q=is%3Aissue+org%3Abrickbay)
+[![Website](https://img.shields.io/badge/brickbay.dev-visit-f5a623?style=flat-square)](https://brickbay.dev) [![Repositories](https://img.shields.io/badge/Explore-repositories-f5a623?style=flat-square)](https://github.com/orgs/brickbay/repositories) [![Issues](https://img.shields.io/badge/Find-issues-555?style=flat-square)](https://github.com/issues?q=is%3Aissue+org%3Abrickbay)
 
 **Foundations:** [bricks-spec](https://github.com/brickbay/bricks-spec) · [bricks-registry](https://github.com/brickbay/bricks-registry)
 

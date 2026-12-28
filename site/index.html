@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>brickbay · bricks for every software type, built for AI masons</title>
+<meta name="description" content="Brickbay is a composable library of small, standardized software components called bricks. Masons, AI agents or developers, select a kit, pull bricks, wire them with mortar, and write only domain data.">
+<meta name="theme-color" content="#faf8f5">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<script>
+  (function () {
+    try {
+      var theme = localStorage.getItem("bb-site-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+    } catch (error) {}
+  })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="brickbay home">
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="26" height="26">
+      <span>brickbay</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="#bricks">bricks</a>
+      <a href="#tenants">tenants</a>
+      <a href="#tokens">why bricks</a>
+      <a href="#standardization">standards</a>
+      <a href="#repositories">repositories</a>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch color theme" title="Switch color theme">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">brickbay.dev</p>
+      <h1>Build software from bricks, not repeated prompts.</h1>
+      <p class="lede">
+        Brickbay is a composable library of small, standardized components called
+        <strong>bricks</strong>, for every language and software type. A <strong>mason</strong>,
+        an AI agent or a developer, picks a kit, pulls bricks, wires them with mortar,
+        and writes only the domain data. Every brick ships with a machine-readable
+        manifest, a fixed README shape, and tests, so the same building blocks work
+        for people and for models.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://registry.brickbay.dev">Browse the registry</a>
+        <a class="btn" href="https://github.com/brickbay/bricks-spec">Read the spec</a>
+        <a class="btn" href="https://github.com/orgs/brickbay/repositories">GitHub org</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><strong>2</strong> brick kinds</span>
+        <span class="chip"><strong>1</strong> manifest schema</span>
+        <span class="chip"><strong>1</strong> capability vocabulary</span>
+        <span class="chip"><strong>cross-language</strong> conformance vectors</span>
+      </div>
+    </div>
+
+    <aside class="hero-panel" aria-label="The mason loop">
+      <p class="hero-panel-title">The mason loop</p>
+      <div class="hero-stack">
+        <div class="hero-layer">
+          <span class="hero-layer-num">1</span>
+          <div><b>Pick a kit</b><span>A declarative stack for one software type: <code>web-spa</code>, <code>http-api</code>, <code>saas-backend</code>, <code>llm-agent</code>.</span></div>
+        </div>
+        <div class="hero-layer">
+          <span class="hero-layer-num">2</span>
+          <div><b>Plan</b><span><code>bricks plan</code> returns the exact bricks, versions, exports, port providers, and capability conflicts.</span></div>
+        </div>
+        <div class="hero-layer">
+          <span class="hero-layer-num">3</span>
+          <div><b>Add and compose</b><span>Pull bricks and write only the mortar: construct, inject ports and platform bricks, pass app data.</span></div>
+        </div>
+        <div class="hero-layer">
+          <span class="hero-layer-num">4</span>
+          <div><b>Verify</b><span><code>bricks verify</code> checks manifests, import rules, port coverage, capabilities, and lockfile drift.</span></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section" id="bricks">
+    <div class="section-head">
+      <h2>How a brick is meant to work</h2>
+      <p>
+        A brick owns one small seam behind one public API. It is deliberately not an app
+        and not a framework: it does one job, declares what it needs, and stays easy to
+        understand, test, and replace.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card card-accent">
+        <span class="card-kicker">platform: null</span>
+        <h3>Universal bricks</h3>
+        <p>
+          Pure logic with all I/O behind injected ports. No OS, framework, engine,
+          window, device, wall clock, locale, or environment access. The same brick has
+          the same name and semantics in every language, with zero third-party runtime
+          dependencies.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="card-kicker">platform: &lt;id&gt;</span>
+        <h3>Platform bricks</h3>
+        <p>
+          Each one wraps exactly one platform API: an OS, runtime, framework, database,
+          cloud service, engine, or hardware SDK. It implements the ports that universal
+          bricks require, and it never contains app logic.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="card-kicker">ports.requires / ports.implements</span>
+        <h3>Ports are the seam</h3>
+        <p>
+          A port is the interface a brick requires. A platform brick, or an in-memory
+          universal brick, implements it. That is how the same pure logic runs against a
+          real database, a browser API, a game engine, or a fake in tests.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="card-kicker">app-level</span>
+        <h3>Mortar is the app</h3>
+        <p>
+          The app supplies the wiring: constructing bricks, injecting platform bricks
+          and ports, and passing domain data, screens, policy, pricing, and copy.
+          Product shape never becomes a brick.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="card-kicker">brick.json + README + tests</span>
+        <h3>Small by contract</h3>
+        <p>
+          Every brick carries an honest manifest with <code>when_to_use</code>,
+          <code>not_for</code>, <code>exports</code>, <code>capabilities</code>, and
+          <code>failure_modes</code>, plus a fixed README template and passing native
+          tests. Bricks never import another brick or an app.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="card-kicker">kit.json</span>
+        <h3>Kits are the front door</h3>
+        <p>
+          A kit is a data-only stack for one software type: seed bricks, platform
+          bricks, required ports, capability constraints, notes on how to assemble
+          them, and acceptance checks. It gives a mason a known-good starting point.
+        </p>
+      </article>
+    </div>
+
+    <div class="table-wrap" style="margin-top: 18px">
+      <table>
+        <thead>
+          <tr><th>Masonry term</th><th>What it names</th><th>Where it lives</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Brick</strong></td><td>One component behind one public API, universal or platform-specific</td><td><code>brick.json</code>, <code>bricks-*</code> repos</td></tr>
+          <tr><td><strong>Universal brick</strong></td><td>Pure logic, all I/O through ports, same semantics in every language</td><td><code>platform: null</code></td></tr>
+          <tr><td><strong>Platform brick</strong></td><td>Wraps one platform API and implements ports</td><td><code>platform: &lt;id&gt;</code></td></tr>
+          <tr><td><strong>Port</strong></td><td>Interface a brick requires; implemented by a platform brick or in-memory brick</td><td><code>ports.requires</code>, <code>ports.implements</code></td></tr>
+          <tr><td><strong>Mortar</strong></td><td>App wiring: constructing bricks, injecting ports, passing app data</td><td>App entry point and wiring</td></tr>
+          <tr><td><strong>Mason</strong></td><td>The AI agent or developer wiring bricks with mortar</td><td>Workflow role</td></tr>
+          <tr><td><strong>Kit</strong></td><td>Declarative stack for one software type</td><td><code>kit.json</code></td></tr>
+          <tr><td><strong>Foundation</strong></td><td>Shared CSS, tokens, ports, and helpers; not bricks</td><td><code>bricks-css</code>, shared utilities</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="tenants">
+    <div class="section-head">
+      <h2>Organizations and their tenants</h2>
+      <p>
+        Brickbay is shaped for software that serves organizations, and for the tenants
+        inside them. A tenant is an organization or workspace with its own data
+        boundary, identity, policy, plan, and presentation. Instead of each app
+        inventing isolation and account mechanics from scratch, bricks give those
+        mechanics one standard home.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Tenant context and scoping</h3>
+        <p>
+          The <code>tenancy</code> brick in <code>core-config</code> is a pure model for
+          tenant context, key scoping, config layering, feature flags, and redaction.
+          The current tenant enters through a port, so business logic stays deterministic
+          and testable without a live account system.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Isolation at the platform edge</h3>
+        <p>
+          Universal bricks never reach for global state. Platform bricks enforce the
+          boundary where it actually exists, in the database, cache, object store, or
+          runtime. Tests can prove each query and key is scoped to the active tenant.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Permissions, subscription, and audit</h3>
+        <p>
+          Identity bricks cover <code>permissions</code>, <code>acl</code>,
+          <code>capability</code>, <code>session</code>, and an append-only
+          <code>audit</code> log. The <code>saas-backend</code> kit seeds
+          <code>tenancy</code>, <code>permissions</code>, <code>audit</code>,
+          <code>subscription</code>, <code>feature-flag</code>, <code>http-api</code>,
+          and <code>schedule</code> for multi-tenant services.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>One component set, per-tenant presentation</h3>
+        <p>
+          Shared UI bricks emit the same <code>.bb-*</code> classes, while semantic
+          <code>--bb-*</code> tokens and skins let each organization carry its own theme
+          defaults. Tenants differ by data, options, ports, and tokens, never by
+          forking a brick.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="tokens">
+    <div class="section-head">
+      <h2>Without bricks, AI burns tokens rediscovering the same mechanics</h2>
+      <p>
+        An agent building software without a standard component library starts most
+        tasks by reading a codebase, choosing an approach, and re-implementing the same
+        seams. Most of its token budget goes to rediscovery and boilerplate rather than
+        the domain problem.
+      </p>
+    </div>
+
+    <div class="split">
+      <article class="compare compare-bad">
+        <h3>Before bricks</h3>
+        <ul>
+          <li>Scan the repo and framework docs to learn local conventions and find reusable code.</li>
+          <li>Re-invent retry, backoff, validation, sessions, storage, and tenancy for each project.</li>
+          <li>Copy boilerplate, then debug hidden behavior and edge cases by trial and error.</li>
+          <li>Repeat the same work in another language with slightly different semantics.</li>
+          <li>Spend context on long source files and large diffs; spend output tokens writing mechanics.</li>
+          <li>Suffer drift between apps and subtle bugs that no shared test suite covers.</li>
+        </ul>
+      </article>
+
+      <article class="compare compare-good">
+        <h3>With bricks</h3>
+        <ul>
+          <li>Query <code>catalog.json</code> and read machine-readable manifests to decide fit in a few tokens.</li>
+          <li><code>bricks plan</code> returns exact bricks, versions, exports, README paths, port providers, and conflicts.</li>
+          <li>One obvious entry point plus stable <code>exports</code> means one README read, then import.</li>
+          <li>Shared conformance vectors guarantee the same brick means the same thing across languages.</li>
+          <li>Bricks carry tested error paths and failure modes, so the agent wires instead of guessing.</li>
+          <li>Customization goes through options and ports; bricks stay unmodified vendor code with explicit upgrades.</li>
+        </ul>
+      </article>
+    </div>
+
+    <pre class="code" style="margin-top: 16px" aria-label="Example agent query"><span class="cmt"># The mason asks the catalog instead of reading every repository</span>
+bricks search --json --kit saas-backend --language go --platform postgres
+bricks plan --kit saas-backend --language go --platform postgres --json
+bricks add bricks-go/tenancy bricks-go/permissions bricks-go/audit
+bricks verify --accept
+
+<span class="cmt"># Result: fixed brick list, versions, exports, port providers,</span>
+<span class="cmt"># acceptance checks, and no speculative repo crawl.</span></pre>
+  </section>
+
+  <section class="section" id="standardization">
+    <div class="section-head">
+      <h2>Standardization is what makes bricks cheap to use</h2>
+      <p>
+        A shared spec turns components into something agents can reason about
+        mechanically, before a single line of implementation is read. Brickbay keeps
+        one vocabulary across repositories, languages, and platforms.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>One manifest schema</h3>
+        <p>
+          Every <code>brick.json</code> validates against <code>bricks-spec</code>.
+          Fields such as <code>family</code>, <code>domains</code>, <code>ports</code>,
+          <code>exports</code>, <code>when_to_use</code>, <code>not_for</code>,
+          <code>capabilities</code>, and <code>failure_modes</code> drive search, planning,
+          and conformance without reading source.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>One capability vocabulary</h3>
+        <p>
+          <code>offline</code>, <code>network</code>, <code>durable</code>,
+          <code>single-writer</code>, and <code>needs-admin</code> have exact meanings.
+          A false flag that is actually true is a conformance failure, so plans can
+          detect conflicts before runtime.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Shared conformance vectors</h3>
+        <p>
+          A universal brick uses the same name and semantics in every language, checked
+          by the same JSON scenarios from <code>bricks-spec</code>. Agents and people
+          learn one contract once instead of re-deriving per-language behavior.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>One deterministic catalog</h3>
+        <p>
+          <code>bricks-registry</code> merges every manifest into a sorted
+          <code>catalog.json</code> with no timestamps or commit SHAs. CI rebuilds it and
+          fails on drift, while a static browser makes the same catalog searchable by
+          humans.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>One README shape, one entry point</h3>
+        <p>
+          Purpose, When to use, Not for, Install, Quick start, API and exports, Behavior,
+          Ports, Capabilities, Failure modes, Conformance vectors, Examples. Bricks expose
+          a single <code>create&lt;Name&gt;(options)</code> style entry point with named
+          collaborators and typed errors.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Explicit upgrades, no forks</h3>
+        <p>
+          A lockfile pins versions, semver and deprecation rules live in the spec, and
+          apps customize through options and ports. Bricks remain replaceable building
+          blocks instead of code that gets copied once and drifts forever.
+        </p>
+      </article>
+    </div>
+
+    <ol class="steps" style="margin-top: 18px">
+      <li class="step">
+        <span class="step-num">01</span>
+        <b>Classify</b>
+        <span>Map the request to software type, shape, language, and platform.</span>
+      </li>
+      <li class="step">
+        <span class="step-num">02</span>
+        <b>Plan</b>
+        <span>Resolve a kit into exact bricks, ports, versions, and checks.</span>
+      </li>
+      <li class="step">
+        <span class="step-num">03</span>
+        <b>Compose</b>
+        <span>Wire bricks with mortar and add only domain data and screens.</span>
+      </li>
+      <li class="step">
+        <span class="step-num">04</span>
+        <b>Verify</b>
+        <span>Check conformance, port coverage, capabilities, and acceptance tests.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="repositories">
+    <div class="section-head">
+      <h2>Start with the organization</h2>
+      <p>
+        The spec and registry define the contract; language and platform repositories
+        hold the bricks. Explore the catalog or open a repository to see manifests,
+        READMEs, and tests.
+      </p>
+    </div>
+
+    <div class="repo-grid">
+      <a class="repo-card" href="https://registry.brickbay.dev">
+        <b>registry.brickbay.dev</b>
+        <span>Searchable catalog of every brick, built from brick.json manifests.</span>
+      </a>
+      <a class="repo-card" href="https://github.com/brickbay/bricks-spec">
+        <b>bricks-spec</b>
+        <span>Manifest schema, capabilities, naming, conformance, and catalog rules.</span>
+      </a>
+      <a class="repo-card" href="https://github.com/brickbay/bricks-registry">
+        <b>bricks-registry</b>
+        <span>Deterministic catalog.json, generated from the source repositories.</span>
+      </a>
+      <a class="repo-card" href="https://github.com/brickbay/bricks-js">
+        <b>bricks-js</b>
+        <span>TypeScript bricks for browser and runtime logic.</span>
+      </a>
+      <a class="repo-card" href="https://github.com/brickbay/bricks-go">
+        <b>bricks-go</b>
+        <span>Go bricks with manifests, behavior contracts, and race-tested packages.</span>
+      </a>
+      <a class="repo-card" href="https://github.com/brickbay/bricks-ui">
+        <b>bricks-ui</b>
+        <span>Bricks with paired CSS, TypeScript, and behavior tests.</span>
+      </a>
+      <a class="repo-card" href="https://github.com/brickbay/bricks-html">
+        <b>bricks-html</b>
+        <span>HTML UI bricks emitting canonical .bb-* markup and ARIA.</span>
+      </a>
+      <a class="repo-card" href="https://github.com/brickbay/bricks-css">
+        <b>bricks-css</b>
+        <span>Shared tokens, base reset, skins, component CSS, and icons.</span>
+      </a>
+      <a class="repo-card" href="https://github.com/brickbay/bricks-react">
+        <b>bricks-react</b>
+        <span>React UI bricks and hooks over the same CSS contract.</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>
+    Brickbay builds small, standardized software components for people and AI masons.
+    <a href="https://github.com/brickbay">GitHub</a> ·
+    <a href="https://registry.brickbay.dev">registry</a> ·
+    <a href="https://github.com/brickbay/bricks-spec">spec</a>
+  </p>
+  <p>Hosted on GitHub Pages in the brickbay/.github repository at brickbay.dev.</p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
