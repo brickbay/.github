@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "scripts/**"
       - ".github/workflows/pages.yml"
       - "Makefile"
   workflow_dispatch:
@@ -23,6 +24,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out bricks-html
+        uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-html
+          path: vendor/bricks-html
+      - name: Check out bricks-css
+        uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-css
+          path: vendor/bricks-css
+      - name: Check out bricks-js
+        uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-js
+          path: vendor/bricks-js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build bricks-js
+        working-directory: vendor/bricks-js
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Build bricks-html
+        working-directory: vendor/bricks-html
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
       - name: Assemble site
         run: make site-build
       - uses: actions/upload-pages-artifact@v3
